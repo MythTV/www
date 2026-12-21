@@ -18,9 +18,11 @@
 // Code root
     define('root', dirname($_SERVER['DOCUMENT_ROOT']));
 
-// Hide errors from the live server, show ALL on dev machines.
+// Log errors everywhere.  Whether they also appear on the page is up to
+// display_errors in php.ini: Off on the live server, On for dev machines.
     if ($_SERVER['HTTP_HOST'] == 'www.mythtv.org') {
-        error_reporting(0);
+        ini_set('display_errors', '0');
+        error_reporting(E_ALL & ~E_DEPRECATED);
     }
     else {
         error_reporting(E_ALL);
