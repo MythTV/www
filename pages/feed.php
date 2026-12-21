@@ -38,6 +38,7 @@
     $Feed = new FeedWriter($feed_type);
     $Feed->setTitle('MythTV.org News');
     $Feed->setLink($base_url.'/');
+    $Feed->setSelfLink($base_url.($feed_type == RSS2 ? '/feed?rss' : '/feed'));
     if ($feed_type == ATOM) {
         $Feed->setChannelElement('id', FeedWriter::uuid($id_base_url, 'urn:uuid:'));
         $Feed->setChannelElement('subtitle', $description);

@@ -206,6 +206,19 @@ class FeedWriter
        $this->data['ChannelAbout'] = $url;
    }
 
+   /**
+   * Set the URL of the feed itself, printed as a rel="self" link.
+   * Only for RSS 2.0 and ATOM
+   *
+   * @access   public
+   * @param    srting  the feed's own url
+   * @return   void
+   */
+   public function setSelfLink($url)
+   {
+       $this->data['SelfLink'] = $url;
+   }
+
  /**
  * Genarates an UUID
  * @author     Anis uddin Ahmad <admin@ajaxray.com>
@@ -243,6 +256,7 @@ class FeedWriter
            $out .= '<rss version="2.0"
                    xmlns:content="http://purl.org/rss/1.0/modules/content/"
                    xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+                   xmlns:atom="http://www.w3.org/2005/Atom"
                  >' . PHP_EOL;
        }
        elseif($this->version == RSS1)
@@ -367,6 +381,14 @@ class FeedWriter
                echo $this->makeNode($key, $value);
            }
 
+       }
+
+       //Print the link to the feed itself
+       if(isset($this->data['SelfLink']) && $this->version != RSS1)
+       {
+           $tag  = ($this->version == ATOM)? 'link' : 'atom:link';
+           $type = ($this->version == ATOM)? 'application/atom+xml' : 'application/rss+xml';
+           echo $this->makeNode($tag,'',array('rel'=>'self', 'type'=>$type, 'href'=>$this->data['SelfLink']));
        }
 
        //RSS 1.0 have special tag <rdf:Seq> with channel
