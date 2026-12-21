@@ -323,7 +323,7 @@ class FeedWriter
        }
        else
        {
-           $nodeText .= (in_array($tagName, $this->CDATAEncoding))? $tagContent : htmlentities($tagContent);
+           $nodeText .= (in_array($tagName, $this->CDATAEncoding))? $tagContent : htmlspecialchars((string)$tagContent, ENT_QUOTES | ENT_XML1, 'UTF-8');
        }
 
        $nodeText .= (in_array($tagName, $this->CDATAEncoding))? "]]></$tagName>" : "</$tagName>";
@@ -356,8 +356,11 @@ class FeedWriter
            {
                // ATOM prints link element as href attribute
                echo $this->makeNode($key,'',array('href'=>$value));
-               //Add the id for ATOM
-               echo $this->makeNode('id',$this->uuid($value,'urn:uuid:'));
+               //Add the id for ATOM, unless the caller has set one
+               if(! isset($this->channels['id']))
+               {
+                   echo $this->makeNode('id',$this->uuid($value,'urn:uuid:'));
+               }
            }
            else
            {
