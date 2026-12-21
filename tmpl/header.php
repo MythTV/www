@@ -29,11 +29,8 @@
     <!--[if lte IE 6]><link rel="stylesheet" type="text/css" href="/css/ie6.css"><![endif]-->
     <!--[if lt IE 8]><link rel="stylesheet" type="text/css" href="/css/ie.css" ><![endif]-->
     <link rel="stylesheet" type="text/css" href="/css/print.css" media="print">
-    <link rel="alternate" type="application/atom+xml" title="MythTV News" href="http://feeds.feedburner.com/MythTVorg" >
-<?php /*
-    <link rel="alternate" type="application/atom+xml" title="MythTV News - Atom" href="http://<?php echo $_SERVER['HTTP_HOST'] ?>/feed" >
-    <link rel="alternate" type="application/rss+xml" title="MythTV News - RSS" href="http://<?php echo $_SERVER['HTTP_HOST'] ?>/feed?rss" >
-     */ ?>
+    <link rel="alternate" type="application/atom+xml" title="MythTV News - Atom" href="/feed">
+    <link rel="alternate" type="application/rss+xml" title="MythTV News - RSS" href="/feed?rss">
     <link rel="icon"          href="/img/favicon.ico" type="image/x-icon">
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
 <?php
