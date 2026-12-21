@@ -17,21 +17,31 @@
     // No version specified
         if (empty($Path[2]))
             $Path[2] = $Version[$Path[1]] ?? null;
-    // Load the database routines
-        require_once 'includes/db.php';
-    // Redirect the user to the actual download location
-        switch (str_replace('myth', '', strtolower($Path[1]))) {
-            case 'tv':
-                log_download('tv', $Path[2]);
-                redirect_browser('https://github.com/MythTV/mythtv/archive/fixes/'.$Path[2].'.tar.gz');
-//            case 'web':
-//                log_download('mythweb', $Path[2]);
-//                redirect_browser('https://github.com/MythTV/mythweb/archive/fixes/'.$Path[2].'.tar.gz');
-//            case 'themes':
-//                log_download('themes', $Path[2]);
-//                redirect_browser('ftp://ftp.osuosl.org/pub/mythtv/myththemes-'.$Path[2].'.tar.bz2');
+    // Count the download, but never let a database problem stop it
+        function count_download($module, $version) {
+            try {
+                require_once 'includes/db.php';
+                log_download($module, $version);
+            }
+            catch (PDOException $e) {
+                error_log('download counter: '.$e->getMessage());
+            }
         }
-    // Unknown file type; redirect to the download overview page
+    // Redirect the user to the actual download location (release tags)
+        if (preg_match('/^\d+(\.\d+)*$/D', $Path[2] ?? '')) {
+            switch (str_replace('myth', '', strtolower($Path[1]))) {
+                case 'tv':
+                    count_download('tv', $Path[2]);
+                    redirect_browser('https://github.com/MythTV/mythtv/archive/refs/tags/v'.$Path[2].'.tar.gz');
+//              case 'web':
+//                  count_download('mythweb', $Path[2]);
+//                  redirect_browser('https://github.com/MythTV/mythweb/archive/refs/tags/v'.$Path[2].'.tar.gz');
+//              case 'themes':
+//                  count_download('themes', $Path[2]);
+//                  redirect_browser('https://ftp2.osuosl.org/pub/mythtv/myththemes-'.$Path[2].'.tar.bz2');
+            }
+        }
+    // Unknown file type or version; redirect to the download overview page
         redirect_browser('/download');
     }
 

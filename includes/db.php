@@ -16,11 +16,14 @@
  * @name    $db
 /**/
     global $db;
-    $db = new PDO('sqlite:'.$_SERVER['db_file']);
-    #if ($db->errorCode()) {
-    #    echo "db error:  ";
-    #    print_r($db->errorInfo());
-    #}
+// db_file used to come from "setenv" in the Apache config.  Open the
+// database read-write but never create it: a missing file must fail
+// instead of silently counting into a new, empty database.
+    $db_file = $_SERVER['db_file'] ?? '/opt/www/web-db/mythtv.sqlite';
+    $db = new PDO('sqlite:'.$db_file, null, null, array(
+        PDO::ATTR_ERRMODE           => PDO::ERRMODE_EXCEPTION,
+        PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READWRITE,
+        ));
 
 /**
  * Log a download attempt
