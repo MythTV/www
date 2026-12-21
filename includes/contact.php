@@ -36,7 +36,7 @@
     require_once 'includes/EmailVerify.php';
 
 // Did someone click the send button?
-    if ($_POST['realsend']) {
+    if (!empty($_POST['realsend'])) {
         global $Contact;
     // Verify the email address
         if (!preg_match('/\w/', $_POST['email'])) {

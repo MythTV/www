@@ -13,10 +13,10 @@
 /**/
 
 // Requested a specific file?
-    if ($Path[1]) {
+    if (!empty($Path[1])) {
     // No version specified
-        if (!$Path[2])
-            $Path[2] = $Version[$Path[1]];
+        if (empty($Path[2]))
+            $Path[2] = $Version[$Path[1]] ?? null;
     // Load the database routines
         require_once 'includes/db.php';
     // Redirect the user to the actual download location

@@ -79,8 +79,8 @@
         <table border="0" cellspacing="4" cellpadding="0">
         <tr>
             <td align="right">Your&nbsp;Name:&nbsp;</td>
-            <td><input type="text" name="name" size="40" tabindex="1" value="<?php echo htmlentities($_POST['name']) ?>"<?php
-                if ($Contact_Err['name'])
+            <td><input type="text" name="name" size="40" tabindex="1" value="<?php echo htmlentities($_POST['name'] ?? '') ?>"<?php
+                if (!empty($Contact_Err['name']))
                     echo ' class="error"';
                 ?>></td>
             <td nowrap rowspan="4">
@@ -91,8 +91,8 @@
                 </td>
         </tr><tr>
             <td align="right">Your&nbsp;Email:&nbsp;</td>
-            <td><input type="text" name="email" size="40" tabindex="2" value="<?php echo htmlentities($_POST['email']) ?>"<?php
-                if ($Contact_Err['email'])
+            <td><input type="text" name="email" size="40" tabindex="2" value="<?php echo htmlentities($_POST['email'] ?? '') ?>"<?php
+                if (!empty($Contact_Err['email']))
                     echo ' class="error"';
                 ?>></td>
         </tr><tr>
@@ -101,23 +101,23 @@
                 global $Contact;
                 foreach (array_keys($Contact) as $reason) {
                     echo '<option';
-                    if ($reason == $_POST['reason'])
+                    if ($reason == ($_POST['reason'] ?? ''))
                         echo ' selected="selected"';
                     echo '>', html_entities($reason), '</option>';
                 }
                 ?></select></td>
         </tr><tr>
             <td align="right">Subject:&nbsp;</td>
-            <td colspan="3"><input type="text" name="subject" tabindex="4" size="40" value="<?php echo htmlentities($_POST['subject']) ?>"<?php
-                if ($Contact_Err['subject'])
+            <td colspan="3"><input type="text" name="subject" tabindex="4" size="40" value="<?php echo htmlentities($_POST['subject'] ?? '') ?>"<?php
+                if (!empty($Contact_Err['subject']))
                     echo ' class="error"';
                 ?>></td>
         </tr><tr>
             <td align="right" valign="top">Message:&nbsp;</td>
             <td colspan="3"><textarea name="text" rows="10" cols="70" tabindex="5" wrap="hard"<?php
-                if ($Contact_Err['text'])
+                if (!empty($Contact_Err['text']))
                     echo ' class="error"';
-                ?>><?php echo htmlentities($_POST['text']) ?></textarea></td>
+                ?>><?php echo htmlentities($_POST['text'] ?? '') ?></textarea></td>
         </tr>
         </table>
         </form>
